@@ -1,3 +1,3 @@
-반응형 SPA 키오스크 포트폴리오 입니다. 
-상세 설명 : https://energetic-barge-762.notion.site/SPA-23ef65f48f2e802c9b5bdbee988b51ee
-구버전 : https://github.com/wnlxms/EdiyaKiosk
+반응형 SPA 키오스크 포트폴리오 입니다. <br>
+상세 설명 : https://energetic-barge-762.notion.site/SPA-23ef65f48f2e802c9b5bdbee988b51ee <br>
+구버전 : https://github.com/wnlxms/EdiyaKiosk 
