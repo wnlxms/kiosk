@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>403 Forbidden</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+        h1 {
+            font-size: 48px;
+            color: #d33;
+            text-align: center;
+            margin-top: 20px;
+        }
+        p {
+            position: absolute;
+            font-size: 80px;
+            font-weight: bold;
+            color: red;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>403 Forbidden</h1>
+    <p id="banned">You Banned</p>
+    <script>
+        const el = document.getElementById("banned");
+        let x = 100, y = 100;
+        let vx = 2, vy = 1.5;
+        const maxSpeed = 12;
+        const colors = ["red","orange","yellow","green","blue","indigo","violet"];
+        let colorIndex = 0;
+
+        function addRandomAngle() {
+            const angle = (Math.random() * 20 - 10) * Math.PI / 180;
+            const cos = Math.cos(angle), sin = Math.sin(angle);
+            const nx = vx * cos - vy * sin;
+            const ny = vx * sin + vy * cos;
+            vx = nx; vy = ny;
+        }
+
+        function speedUp() {
+            const speed = Math.sqrt(vx*vx + vy*vy);
+            let newSpeed = Math.min(speed * 1.1, maxSpeed);
+            const scale = newSpeed / speed;
+            vx *= scale;
+            vy *= scale;
+        }
+
+        function changeColor() {
+            colorIndex = (colorIndex + 1) % colors.length;
+            el.style.color = colors[colorIndex];
+        }
+
+        function animate() {
+            const rect = el.getBoundingClientRect();
+            const maxX = window.innerWidth - rect.width;
+            const maxY = window.innerHeight - rect.height;
+            x += vx;
+            y += vy;
+            if(x <= 0 || x >= maxX) {
+                vx *= -1;
+                x = Math.max(0, Math.min(x, maxX));
+                addRandomAngle();
+                speedUp();
+                changeColor();
+            }
+            if(y <= 0 || y >= maxY) {
+                vy *= -1;
+                y = Math.max(0, Math.min(y, maxY));
+                addRandomAngle();
+                speedUp();
+                changeColor();
+            }
+            el.style.left = x + "px";
+            el.style.top = y + "px";
+            requestAnimationFrame(animate);
+        }
+
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.position = "absolute";
+        el.style.color = colors[colorIndex];
+        requestAnimationFrame(animate);
+    </script>
+</body>
+</html>

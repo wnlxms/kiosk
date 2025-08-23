@@ -1,0 +1,39 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Access Logs</title>
+<style>
+	*{ user-select: none; }
+	td, th{ padding: 5px 10px; text-align: center; }
+</style>
+</head>
+<body>
+	<h2 onclick="tap();">Access Logs</h2>
+	<h3 onclick="logUpdate();">확인</h3>
+	<table border="1">
+	  <thead>
+	    <tr>
+	      <th>ID</th>
+	      <th>Time</th>
+	      <th>IP</th>
+	      <th>Device</th>
+	      <th>Browser</th>
+		  <th>Action</th>
+	    </tr>
+	  </thead>
+	  <tbody id="logsBody">
+	    <tr th:each="log : ${logs}"
+	        th:style="${log.isNew} == null ? 'background-color:black; color:red;' 
+	                 : (${log.ip} != '192.168.45.1' ? 'background-color:lightyellow;' : '')">
+	      <td th:text="${log.id}"></td>
+	      <td th:text="${log.time}"></td>
+	      <td th:text="${log.ip}"></td>
+	      <td th:text="${log.device}"></td>
+	      <td th:text="${log.browser}"></td>
+		  <td th:text="${log.action}"></td>
+	    </tr>
+	  </tbody>
+	</table>
+</body>
+<script th:src="@{/js/logs.js}"></script>
+
+</html>
